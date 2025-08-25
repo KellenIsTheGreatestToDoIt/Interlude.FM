@@ -1,0 +1,519 @@
+/* Brand Design System - 8pt spacing, typography hierarchy, unified cards */
+
+/* Container - Centered 1100px max-width */
+.spotify-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.spotify-connect {
+  background: transparent;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  line-height: 1.5;
+}
+
+/* Typography System - 20/15/13px hierarchy */
+.spotify-connect h3 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 16px 0;
+  color: #ffffff;
+}
+
+.spotify-connect p {
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0 0 16px 0;
+  color: #666666;
+}
+
+.spotify-connect small,
+.artist-name,
+.album-artist,
+.track-album {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Error Message */
+.error-message {
+  background: #2d1b1b;
+  color: #ff6b6b;
+  padding: 16px;
+  border: 1px solid #4a2626;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  font-size: 15px;
+}
+
+/* Disconnected State */
+.spotify-disconnected {
+  text-align: center;
+  padding: 48px 24px;
+}
+
+.spotify-info ul {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0;
+  text-align: left;
+  display: inline-block;
+}
+
+.spotify-info li {
+  color: #666666;
+  margin: 8px 0;
+  padding-left: 24px;
+  position: relative;
+  font-size: 15px;
+}
+
+.spotify-info li::before {
+  content: '✓';
+  color: #1db954;
+  position: absolute;
+  left: 0;
+  font-weight: 600;
+}
+
+.spotify-connect-btn {
+  background: #1db954;
+  color: #ffffff;
+  border: none;
+  padding: 16px 32px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 24px auto 0;
+  min-height: 44px; /* AA touch target */
+}
+
+.spotify-connect-btn:hover {
+  background: #1ed760;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(29, 185, 84, 0.4);
+}
+
+.spotify-connect-btn:disabled {
+  background: #cccccc;
+  cursor: not-allowed;
+}
+
+/* Connected State - Header */
+.spotify-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.spotify-user-info {
+  flex: 1;
+}
+
+/* User Details */
+.user-details {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 16px;
+  background: #2a2a2a;
+  border-radius: 8px;
+  border: 1px solid #404040;
+}
+
+.user-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user-info h3 {
+  margin: 0 0 4px 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.user-info p {
+  margin: 0;
+  font-size: 13px;
+  color: #cccccc;
+}
+
+.spotify-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Action Buttons */
+.load-stats-btn {
+  background: #1db954;
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-right: 16px;
+  min-height: 44px;
+}
+
+.load-stats-btn:hover {
+  background: #1ed760;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(29, 185, 84, 0.4);
+}
+
+.hide-stats-btn {
+  background: #404040;
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-right: 16px;
+  min-height: 44px;
+}
+
+.hide-stats-btn:hover {
+  background: #555555;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(64, 64, 64, 0.4);
+}
+
+/* Demoted Disconnect Button - Tertiary styling */
+.disconnect-btn {
+  background: transparent;
+  color: #999999;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 16px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  text-decoration: underline;
+  min-height: 32px;
+}
+
+.disconnect-btn:hover {
+  color: #cccccc;
+}
+
+/* Compact Pill Tabs */
+.time-range-selector {
+  margin-bottom: 32px;
+  display: flex;
+  justify-content: center;
+}
+
+.time-range-buttons {
+  display: inline-flex;
+  background: #2a2a2a;
+  border-radius: 20px;
+  padding: 4px;
+  gap: 2px;
+  border: 1px solid #404040;
+}
+
+.time-range-btn {
+  background: transparent;
+  color: #cccccc;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 16px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 32px;
+  white-space: nowrap;
+}
+
+.time-range-btn.active {
+  background: #1db954;
+  color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.time-range-btn:hover:not(.active) {
+  background: #404040;
+  color: #ffffff;
+}
+
+/* Unified Card System - Thin border, small radius, minimal shadow */
+.stats-section {
+  margin-bottom: 40px;
+}
+
+.stats-section h3 {
+  margin-bottom: 24px;
+}
+
+/* Top Artists - 2-column grid with circular avatars */
+.artists-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.artist-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: #2a2a2a;
+  border: 1px solid #404040;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
+  position: relative;
+  color: #ffffff;
+}
+
+.artist-card:hover {
+  border-color: #555555;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+  transform: translateY(-1px);
+}
+
+/* Circular avatars 48-56px */
+.artist-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.artist-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: #ffffff;
+  flex: 1;
+}
+
+/* Small rank badge */
+.rank-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #000000;
+  color: #ffffff;
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid #333333;
+}
+
+/* Albums and Tracks - Unified card styling */
+.albums-grid,
+.tracks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.album-card,
+.track-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: #2a2a2a;
+  border: 1px solid #404040;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
+  color: #ffffff;
+}
+
+.album-card:hover,
+.track-card:hover {
+  border-color: #555555;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+  transform: translateY(-1px);
+}
+
+.album-image,
+.track-image {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.album-info,
+.track-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.album-name,
+.track-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: #ffffff;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.album-artist,
+.track-album {
+  color: #cccccc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rank {
+  font-size: 13px;
+  font-weight: 600;
+  color: #999999;
+  min-width: 32px;
+  text-align: right;
+}
+
+/* Loading States */
+.loading-container {
+  text-align: center;
+  padding: 48px 24px;
+  color: #cccccc;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  color: #cccccc;
+  font-size: 15px;
+}
+
+.loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #404040;
+  border-top: 3px solid #1db954;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 16px;
+}
+
+.loading-spinner.small {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #404040;
+  border-top: 2px solid #1db954;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: 8px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.no-data {
+  color: #999999;
+  text-align: center;
+  padding: 48px 24px;
+  font-size: 15px;
+  font-style: italic;
+  grid-column: 1 / -1;
+}
+
+/* Responsive Design - Single column on mobile */
+@media (max-width: 768px) {
+  .spotify-container {
+    padding: 0 16px;
+  }
+  
+  .artists-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .albums-grid,
+  .tracks-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .time-range-buttons {
+    flex-direction: column;
+    width: 200px;
+  }
+  
+  .time-range-btn {
+    text-align: center;
+  }
+  
+  .spotify-header {
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+  }
+  
+  .spotify-actions {
+    justify-content: center;
+  }
+}
+
+/* High contrast for AA accessibility */
+@media (prefers-contrast: high) {
+  .artist-card,
+  .album-card,
+  .track-card {
+    border-color: #666666;
+  }
+  
+  .time-range-btn {
+    border: 1px solid #666666;
+  }
+  
+  .disconnect-btn {
+    color: #666666;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .artist-card,
+  .album-card,
+  .track-card,
+  .time-range-btn,
+  .spotify-connect-btn,
+  .disconnect-btn {
+    transition: none;
+  }
+  
+  .loading-spinner {
+    animation: none;
+  }
+}

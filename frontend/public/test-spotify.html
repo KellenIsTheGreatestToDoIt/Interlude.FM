@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Connection Debug Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .log { background: #f5f5f5; padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .error { background: #ffebee; color: #c62828; }
+        .success { background: #e8f5e8; color: #2e7d32; }
+        .info { background: #e3f2fd; color: #1565c0; }
+        button { padding: 10px 20px; margin: 10px 0; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <h1>Spotify Connection Debug Test</h1>
+    <button id="testBtn">Test Spotify Connection</button>
+    <button id="clearBtn">Clear Logs</button>
+    <div id="logs"></div>
+
+    <script>
+        const API_BASE_URL = 'http://127.0.0.1:8000';
+        const token = 'd9db632995e7182fe90d351f9227a8ead93ddde4';
+        
+        function log(message, type = 'info') {
+            console.log(message);
+            const logsDiv = document.getElementById('logs');
+            const logDiv = document.createElement('div');
+            logDiv.className = `log ${type}`;
+            logDiv.innerHTML = `<strong>${new Date().toLocaleTimeString()}</strong>: ${message}`;
+            logsDiv.appendChild(logDiv);
+            logsDiv.scrollTop = logsDiv.scrollHeight;
+        }
+        
+        function clearLogs() {
+            document.getElementById('logs').innerHTML = '';
+        }
+        
+        async function testSpotifyConnection() {
+            try {
+                log('🚀 Starting comprehensive Spotify connection test...', 'info');
+                
+                // Test 1: Check if backend is reachable
+                log('Step 1: Testing backend connectivity...', 'info');
+                try {
+                    const healthCheck = await fetch(`${API_BASE_URL}/api/users/spotify/status/`, {
+                        method: 'GET',
+                        headers: {
+                            'Authorization': `Token ${token}`,
+                            'Content-Type': 'application/json'
+                        }
+                    });
+                    log(`✅ Backend reachable - Status: ${healthCheck.status}`, 'success');
+                } catch (error) {
+                    log(`❌ Backend unreachable: ${error.message}`, 'error');
+                    return;
+                }
+                
+                // Test 2: Get auth URL
+                log('Step 2: Getting Spotify auth URL...', 'info');
+                const response = await fetch(`${API_BASE_URL}/api/users/spotify/auth/`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Token ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                log(`Response status: ${response.status}`, response.ok ? 'success' : 'error');
+                log(`Response headers: ${JSON.stringify([...response.headers.entries()])}`, 'info');
+                
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    log(`❌ Error response: ${errorText}`, 'error');
+                    throw new Error(`HTTP ${response.status}: ${errorText}`);
+                }
+                
+                const data = await response.json();
+                log(`✅ Auth URL received: ${data.auth_url.substring(0, 100)}...`, 'success');
+                
+                // Test 3: Analyze the auth URL
+                const url = new URL(data.auth_url);
+                log(`🔍 Spotify Auth URL Analysis:`, 'info');
+                log(`   - Host: ${url.host}`, 'info');
+                log(`   - Client ID: ${url.searchParams.get('client_id')}`, 'info');
+                log(`   - Redirect URI: ${url.searchParams.get('redirect_uri')}`, 'info');
+                log(`   - Scopes: ${url.searchParams.get('scope')}`, 'info');
+                
+                // Test 4: Check if popup can be opened
+                log('Step 3: Testing popup window...', 'info');
+                const popup = window.open('about:blank', 'spotify-test', 'width=500,height=600');
+                
+                if (!popup) {
+                    log('❌ Popup blocked by browser', 'error');
+                    return;
+                }
+                
+                log('✅ Popup window opened successfully', 'success');
+                popup.close();
+                
+                // Test 5: Test the actual Spotify OAuth flow
+                log('Step 4: Opening Spotify OAuth flow...', 'info');
+                const spotifyPopup = window.open(data.auth_url, 'spotify-auth', 'width=500,height=600');
+                
+                if (!spotifyPopup) {
+                    log('❌ Spotify popup blocked by browser', 'error');
+                    return;
+                }
+                
+                log('✅ Spotify OAuth popup opened', 'success');
+                log('👀 Waiting for OAuth callback...', 'info');
+                
+                // Listen for messages from popup
+                const messageHandler = (event) => {
+                    log(`📨 Message received from popup:`, 'info');
+                    log(`   - Origin: ${event.origin}`, 'info');
+                    log(`   - Data: ${JSON.stringify(event.data)}`, 'info');
+                    
+                    if (event.origin === 'http://127.0.0.1:3004') {
+                        if (event.data.type === 'SPOTIFY_AUTH_SUCCESS') {
+                            log('🎉 Spotify auth success!', 'success');
+                            log(`   - Code: ${event.data.code}`, 'success');
+                            spotifyPopup.close();
+                            window.removeEventListener('message', messageHandler);
+                        } else if (event.data.type === 'SPOTIFY_AUTH_ERROR') {
+                            log(`❌ Spotify auth error: ${event.data.error}`, 'error');
+                            spotifyPopup.close();
+                            window.removeEventListener('message', messageHandler);
+                        } else if (event.data.type === 'SPOTIFY_AUTH_MISSING_PARAMS') {
+                            log('❌ Spotify auth missing parameters', 'error');
+                            spotifyPopup.close();
+                            window.removeEventListener('message', messageHandler);
+                        }
+                    } else {
+                        log(`⚠️ Message from unexpected origin: ${event.origin}`, 'error');
+                    }
+                };
+                
+                window.addEventListener('message', messageHandler);
+                
+                // Check if popup is closed without callback
+                const checkClosed = setInterval(() => {
+                    if (spotifyPopup.closed) {
+                        clearInterval(checkClosed);
+                        log('⚠️ Popup was closed without completing OAuth flow', 'error');
+                        window.removeEventListener('message', messageHandler);
+                    }
+                }, 1000);
+                
+            } catch (error) {
+                log(`💥 CRITICAL ERROR: ${error.message}`, 'error');
+                log(`Stack trace: ${error.stack}`, 'error');
+                console.error('Full error object:', error);
+            }
+        }
+        
+        document.getElementById('testBtn').addEventListener('click', testSpotifyConnection);
+        document.getElementById('clearBtn').addEventListener('click', clearLogs);
+        
+        // Log initial state
+        log('🔧 Debug test page loaded', 'info');
+        log(`Using API base URL: ${API_BASE_URL}`, 'info');
+        log(`Using token: ${token.substring(0, 10)}...`, 'info');
+    </script>
+</body>
+</html>

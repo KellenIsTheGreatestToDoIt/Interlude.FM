@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./public/music-note.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interlude - Music Dating App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Load React and React DOM -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-router-dom@6.18.0/dist/umd/react-router-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+    <!-- Load CSS -->
+    <style>
+      /* Include the styles from index.css */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Roboto', sans-serif;
+      }
+      
+      body {
+        background-color: #f5f5f5;
+        color: #333;
+      }
+      
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      
+      .btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: all 0.3s ease;
+      }
+      
+      .btn-primary {
+        background-color: #6200ee;
+        color: white;
+      }
+      
+      .btn-primary:hover {
+        background-color: #3700b3;
+      }
+      
+      .btn-secondary {
+        background-color: #03dac6;
+        color: #000;
+      }
+      
+      .btn-secondary:hover {
+        background-color: #018786;
+        color: white;
+      }
+      
+      .form-group {
+        margin-bottom: 15px;
+      }
+      
+      .form-control {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 16px;
+      }
+      
+      .form-control:focus {
+        outline: none;
+        border-color: #6200ee;
+      }
+      
+      .card {
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+      
+      .text-center {
+        text-align: center;
+      }
+      
+      .mt-3 {
+        margin-top: 15px;
+      }
+      
+      .mb-3 {
+        margin-bottom: 15px;
+      }
+
+      /* Include the styles from App.css */
+      .app {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      
+      .navbar {
+        background-color: #6200ee;
+        color: white;
+        padding: 15px 0;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      
+      .navbar-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      
+      .navbar-logo {
+        font-size: 24px;
+        font-weight: bold;
+        text-decoration: none;
+        color: white;
+        display: flex;
+        align-items: center;
+      }
+      
+      .navbar-logo img {
+        height: 30px;
+        margin-right: 10px;
+      }
+      
+      .navbar-links {
+        display: flex;
+        gap: 20px;
+      }
+      
+      .navbar-link {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: opacity 0.3s ease;
+      }
+      
+      .navbar-link:hover {
+        opacity: 0.8;
+      }
+      
+      .auth-container {
+        max-width: 400px;
+        margin: 50px auto;
+        padding: 30px;
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      
+      .auth-title {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #6200ee;
+      }
+      
+      .auth-link {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        color: #6200ee;
+        text-decoration: none;
+      }
+      
+      .auth-link:hover {
+        text-decoration: underline;
+      }
+      
+      .swipe-container {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      
+      .swipe-card-container {
+        width: 100%;
+        max-width: 400px;
+        height: 500px;
+        position: relative;
+      }
+      
+      .swipe-card {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 20px;
+        background-size: cover;
+        background-position: center;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        color: white;
+        background-color: #333;
+      }
+      
+      .swipe-card-info {
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+        padding: 15px;
+        border-radius: 0 0 20px 20px;
+      }
+      
+      .swipe-card-title {
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+      
+      .swipe-card-artist {
+        font-size: 18px;
+        margin-bottom: 10px;
+      }
+      
+      .swipe-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-top: 30px;
+      }
+      
+      .swipe-button {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 24px;
+        cursor: pointer;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        transition: transform 0.2s ease;
+      }
+      
+      .swipe-button:hover {
+        transform: scale(1.1);
+      }
+      
+      .dislike-button {
+        background-color: #ff4b4b;
+        color: white;
+      }
+      
+      .like-button {
+        background-color: #4bdb69;
+        color: white;
+      }
+      
+      .liked-songs-container {
+        padding: 20px;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      
+      .liked-song-card {
+        display: flex;
+        align-items: center;
+        padding: 15px;
+        margin-bottom: 15px;
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+      
+      .liked-song-cover {
+        width: 80px;
+        height: 80px;
+        border-radius: 5px;
+        margin-right: 15px;
+        background-color: #ddd;
+        background-size: cover;
+        background-position: center;
+      }
+      
+      .liked-song-info {
+        flex: 1;
+      }
+      
+      .liked-song-title {
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+      
+      .liked-song-artist {
+        font-size: 16px;
+        color: #666;
+      }
+      
+      .liked-song-actions {
+        display: flex;
+        gap: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- Load the demo content -->
+    <script type="text/babel">
+      // Mock data for songs
+      const mockSongs = [
+        {
+          id: 1,
+          title: "Blinding Lights",
+          artist: "The Weeknd",
+          album: "After Hours",
+          year: 2020,
+          genre: "Synth-pop",
+          cover: "https://upload.wikimedia.org/wikipedia/en/e/e6/The_Weeknd_-_After_Hours.png",
+          spotify_url: "https://open.spotify.com/track/0VjIjW4GlUZAMYd2vXMi3b"
+        },
+        {
+          id: 2,
+          title: "Bad Guy",
+          artist: "Billie Eilish",
+          album: "When We All Fall Asleep, Where Do We Go?",
+          year: 2019,
+          genre: "Electropop",
+          cover: "https://upload.wikimedia.org/wikipedia/en/3/38/When_We_All_Fall_Asleep%2C_Where_Do_We_Go%3F.png",
+          spotify_url: "https://open.spotify.com/track/2Fxmhks0bxGSBdJ92vM42m"
+        },
+        {
+          id: 3,
+          title: "Levitating",
+          artist: "Dua Lipa",
+          album: "Future Nostalgia",
+          year: 2020,
+          genre: "Disco-pop",
+          cover: "https://upload.wikimedia.org/wikipedia/en/f/f5/Dua_Lipa_-_Future_Nostalgia_%28Official_Album_Cover%29.png",
+          spotify_url: "https://open.spotify.com/track/39LLxExYz6ewLAcYrzQQyP"
+        },
+        {
+          id: 4,
+          title: "Watermelon Sugar",
+          artist: "Harry Styles",
+          album: "Fine Line",
+          year: 2019,
+          genre: "Pop rock",
+          cover: "https://upload.wikimedia.org/wikipedia/en/b/b1/Harry_Styles_-_Fine_Line.png",
+          spotify_url: "https://open.spotify.com/track/6UelLqGlWMcVH1E5c4H7lY"
+        },
+        {
+          id: 5,
+          title: "Don't Start Now",
+          artist: "Dua Lipa",
+          album: "Future Nostalgia",
+          year: 2019,
+          genre: "Nu-disco",
+          cover: "https://upload.wikimedia.org/wikipedia/en/f/f5/Dua_Lipa_-_Future_Nostalgia_%28Official_Album_Cover%29.png",
+          spotify_url: "https://open.spotify.com/track/3PfIrDoz19wz7qK7tYeu62"
+        }
+      ];
+
+      // Simple React components
+      const { useState, useEffect } = React;
+      const { HashRouter, Routes, Route, Link, useNavigate } = ReactRouterDOM;
+
+      // Navbar Component
+      function Navbar({ isAuthenticated, handleLogout }) {
+        return (
+          <nav className="navbar">
+            <div className="navbar-container">
+              <Link to="/" className="navbar-logo">
+                <img src="./public/music-note.svg" alt="Interlude Logo" />
+                Interlude
+              </Link>
+              <div className="navbar-links">
+                {isAuthenticated ? (
+                  <>
+                    <Link to="/" className="navbar-link">Discover</Link>
+                    <Link to="/liked" className="navbar-link">Liked Songs</Link>
+                    <a href="#" className="navbar-link" onClick={handleLogout}>Logout</a>
+                  </>
+                ) : (
+                  <>
+                    <Link to="/login" className="navbar-link">Login</Link>
+                    <Link to="/register" className="navbar-link">Register</Link>
+                  </>
+                )}
+              </div>
+            </div>
+          </nav>
+        );
+      }
+
+      // Login Component
+      function Login() {
+        const [formData, setFormData] = useState({
+          username: '',
+          password: ''
+        });
+        const [loading, setLoading] = useState(false);
+        const [error, setError] = useState('');
+        const navigate = useNavigate();
+
+        const handleChange = (e) => {
+          const { name, value } = e.target;
+          setFormData({
+            ...formData,
+            [name]: value
+          });
+        };
+
+        const handleSubmit = (e) => {
+          e.preventDefault();
+          setLoading(true);
+          setError('');
+
+          // Mock successful login
+          setTimeout(() => {
+            setLoading(false);
+            // Store token in localStorage
+            localStorage.setItem('token', 'mock-jwt-token');
+            // Redirect to home page
+            navigate('/');
+            window.location.reload();
+          }, 1000);
+        };
+
+        return (
+          <div className="auth-container">
+            <h2 className="auth-title">Login to Interlude</h2>
+            {error && <div className="alert alert-danger">{error}</div>}
+            <form onSubmit={handleSubmit}>
+              <div className="form-group">
+                <label htmlFor="username">Username</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  id="username"
+                  name="username"
+                  value={formData.username}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+              <div className="form-group">
+                <label htmlFor="password">Password</label>
+                <input
+                  type="password"
+                  className="form-control"
+                  id="password"
+                  name="password"
+                  value={formData.password}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+              <button type="submit" className="btn btn-primary w-100" disabled={loading}>
+                {loading ? 'Logging in...' : 'Login'}
+              </button>
+            </form>
+            <Link to="/register" className="auth-link">Don't have an account? Register</Link>
+          </div>
+        );
+      }
+
+      // Register Component
+      function Register() {
+        const [formData, setFormData] = useState({
+          username: '',
+          email: '',
+          password: '',
+          confirmPassword: '',
+          firstName: '',
+          lastName: ''
+        });
+        const [loading, setLoading] = useState(false);
+        const [error, setError] = useState('');
+        const navigate = useNavigate();
+
+        const handleChange = (e) => {
+          const { name, value } = e.target;
+          setFormData({
+            ...formData,
+            [name]: value
+          });
+        };
+
+        const handleSubmit = (e) => {
+          e.preventDefault();
+          setLoading(true);
+          setError('');
+
+          // Validate password match
+          if (formData.password !== formData.confirmPassword) {
+            setError('Passwords do not match');
+            setLoading(false);
+            return;
+          }
+
+          // Mock successful registration
+          setTimeout(() => {
+            setLoading(false);
+            navigate('/login');
+          }, 1000);
+        };
+
+        return (
+          <div className="auth-container">
+            <h2 className="auth-title">Register for Interlude</h2>
+            {error && <div className="alert alert-danger">{error}</div>}
+            <form onSubmit={handleSubmit}>
+              <div className="form-group">
+                <label htmlFor="firstName">First Name</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  id="firstName"
+                  name="firstName"
+                  value={formData.firstName}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+              <div className="form-group">
+                <label htmlFor="lastName">Last Name</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  id="lastName"
+                  name="lastName"
+                  value={formData.lastName}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+              <div className="form-group">
+                <label htmlFor="username">Username</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  id="username"
+                  name="username"
+                  value={formData.username}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+              <div className="form-group">
+                <label htmlFor="email">Email</label>
+                <input
+                  type="email"
+                  className="form-control"
+                  id="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+              <div className="form-group">
+                <label htmlFor="password">Password</label>
+                <input
+                  type="password"
+                  className="form-control"
+                  id="password"
+                  name="password"
+                  value={formData.password}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+              <div className="form-group">
+                <label htmlFor="confirmPassword">Confirm Password</label>
+                <input
+                  type="password"
+                  className="form-control"
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  value={formData.confirmPassword}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+              <button type="submit" className="btn btn-primary w-100" disabled={loading}>
+                {loading ? 'Registering...' : 'Register'}
+              </button>
+            </form>
+            <Link to="/login" className="auth-link">Already have an account? Login</Link>
+          </div>
+        );
+      }
+
+      // MusicSwipe Component
+      function MusicSwipe() {
+        const [songs, setSongs] = useState(mockSongs);
+        const [loading, setLoading] = useState(false);
+        const [error, setError] = useState(null);
+        const [currentIndex, setCurrentIndex] = useState(0);
+
+        const swiped = (direction, song, index) => {
+          console.log(`You swiped ${direction} on ${song.title}`);
+          if (direction === 'right') {
+            // Add to liked songs in localStorage
+            const likedSongs = JSON.parse(localStorage.getItem('likedSongs') || '[]');
+            if (!likedSongs.some(s => s.id === song.id)) {
+              likedSongs.push(song);
+              localStorage.setItem('likedSongs', JSON.stringify(likedSongs));
+            }
+          }
+        };
+
+        const outOfFrame = (song, idx) => {
+          console.log(`${song.title} left the screen!`);
+          setCurrentIndex(prev => prev + 1);
+        };
+
+        const swipe = (dir) => {
+          if (currentIndex < songs.length) {
+            swiped(dir, songs[currentIndex], currentIndex);
+            setCurrentIndex(prev => prev + 1);
+          }
+        };
+
+        return (
+          <div className="swipe-container">
+            <h2 className="text-center mb-3">Discover Music</h2>
+            {loading ? (
+              <p>Loading songs...</p>
+            ) : error ? (
+              <p>Error loading songs: {error}</p>
+            ) : songs.length === 0 ? (
+              <p>No more songs to discover. Check back later!</p>
+            ) : (
+              <>
+                <div className="swipe-card-container">
+                  {songs.map((song, index) => (
+                    index >= currentIndex && (
+                      <div 
+                        key={song.id} 
+                        className="swipe-card" 
+                        style={{ backgroundImage: `url(${song.cover})`, zIndex: songs.length - index }}
+                      >
+                        <div className="swipe-card-info">
+                          <div className="swipe-card-title">{song.title}</div>
+                          <div className="swipe-card-artist">{song.artist}</div>
+                          <div>Album: {song.album}</div>
+                          <div>Year: {song.year}</div>
+                          <div>Genre: {song.genre}</div>
+                        </div>
+                      </div>
+                    )
+                  ))}
+                </div>
+                <div className="swipe-buttons">
+                  <div className="swipe-button dislike-button" onClick={() => swipe('left')}>✕</div>
+                  <div className="swipe-button like-button" onClick={() => swipe('right')}>♥</div>
+                </div>
+              </>
+            )}
+          </div>
+        );
+      }
+
+      // LikedSongs Component
+      function LikedSongs() {
+        const [likedSongs, setLikedSongs] = useState([]);
+        const [loading, setLoading] = useState(true);
+        const [error, setError] = useState(null);
+
+        useEffect(() => {
+          // Get liked songs from localStorage
+          const storedLikedSongs = JSON.parse(localStorage.getItem('likedSongs') || '[]');
+          setLikedSongs(storedLikedSongs);
+          setLoading(false);
+        }, []);
+
+        const openSpotify = (url) => {
+          window.open(url, '_blank');
+        };
+
+        return (
+          <div className="liked-songs-container">
+            <h2 className="text-center mb-3">Your Liked Songs</h2>
+            {loading ? (
+              <p>Loading your liked songs...</p>
+            ) : error ? (
+              <p>Error loading liked songs: {error}</p>
+            ) : likedSongs.length === 0 ? (
+              <p className="text-center">You haven't liked any songs yet. Start swiping to discover music!</p>
+            ) : (
+              likedSongs.map(song => (
+                <div key={song.id} className="liked-song-card">
+                  <div className="liked-song-cover" style={{ backgroundImage: `url(${song.cover})` }}></div>
+                  <div className="liked-song-info">
+                    <div className="liked-song-title">{song.title}</div>
+                    <div className="liked-song-artist">{song.artist}</div>
+                    <div>Album: {song.album}</div>
+                    <div>Year: {song.year}</div>
+                    <div>Genre: {song.genre}</div>
+                  </div>
+                  <div className="liked-song-actions">
+                    <button className="btn btn-secondary" onClick={() => openSpotify(song.spotify_url)}>Listen on Spotify</button>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        );
+      }
+
+      // Main App Component
+      function App() {
+        const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+        useEffect(() => {
+          // Check if user is authenticated
+          const token = localStorage.getItem('token');
+          if (token) {
+            setIsAuthenticated(true);
+          }
+        }, []);
+
+        const handleLogout = () => {
+          localStorage.removeItem('token');
+          setIsAuthenticated(false);
+        };
+
+        return (
+          <div className="app">
+            <Navbar isAuthenticated={isAuthenticated} handleLogout={handleLogout} />
+            <Routes>
+              {isAuthenticated ? (
+                <>
+                  <Route path="/" element={<MusicSwipe />} />
+                  <Route path="/liked" element={<LikedSongs />} />
+                </>
+              ) : (
+                <>
+                  <Route path="/" element={<Login />} />
+                  <Route path="/login" element={<Login />} />
+                  <Route path="/register" element={<Register />} />
+                </>
+              )}
+            </Routes>
+          </div>
+        );
+      }
+
+      // Render the App
+      ReactDOM.createRoot(document.getElementById('root')).render(
+        <React.StrictMode>
+          <HashRouter>
+            <App />
+          </HashRouter>
+        </React.StrictMode>
+      );
+    </script>
+  </body>
+</html>
